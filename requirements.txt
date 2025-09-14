@@ -1,0 +1,5 @@
+Flask
+gnews
+requests
+gunicorn
+flask-cors
