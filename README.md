@@ -37,7 +37,7 @@
 
 ## Innovation & Key Highlights
 
-- **Unified Multi-Channel Incident Feed**: Consolidates official Google News feeds (`gnews`), live `twitterapi.io` searches, and Apify-powered Facebook (`ApifyClient`) and Instagram scrapers behind a single normalized JSON response (`POST /api/search`).
+- **Unified Multi-Channel Incident Feed**: Consolidates official Google News feeds (`gnews`), Twitter/X results when available, and Apify-powered Facebook (`ApifyClient`) and Instagram scrapers behind a single normalized JSON response (`POST /api/search`).
 - **Progressive Time-Window News Fallback (`services/news_service.py`)**: Automatically widens Google News lookback windows (`2h` → `1d` → `3d`) when recent articles are sparse, ensuring rapid breaking updates without empty responses.
 - **Official Disaster Agency & City Feed Routing**: Targets authoritative Facebook feeds (`HQNDRF`, `NDMA.in`) via `services/facebook_service.py` and curated city Instagram accounts (`chennai`, `mumbai`, `delhi`, `kolkata`, `bangalore`, `hyderabad`) via `services/instagram_service.py`.
 - **Custom Dual-Platform Apify Actor (`services/JALVIGYAAN/src/main.py`)**: Pairs Apify's async `Actor` runtime and `RequestQueue` with headless Chrome/Selenium to extract both Facebook municipal posts and Instagram hashtag posts filtered by incident keywords.
@@ -49,7 +49,7 @@
 
 - **Cross-Platform Search (`POST /api/search`)**: Accepts `{ location: { city }, radius, keywords }` and returns counts plus structured post lists for Google News, Twitter, Facebook, and Instagram.
 - **Google News Aggregation (`services/news_service.py`)**: Fetches Indian English news results with titles, summaries, publication timestamps, publisher names, and article URLs.
-- **Twitter/X Advanced Search (`services/twitter_service.py`)**: Queries `api.twitterapi.io/twitter/tweet/advanced_search` with `"Latest"` mode for city + keyword combinations (up to 10 results).
+- **Twitter/X Advanced Search (`services/twitter_service.py`)**: [TwitterAPI.io](https://twitterapi.io/) shut down on 2026-12-19. On HTTP 410 with `service_discontinued`, the API stops searching further keywords, sets `twitter.error` to `service_discontinued`, and keeps any earlier posts and the other feeds.
 - **Facebook & Instagram Services (`services/facebook_service.py`, `services/instagram_service.py`)**: Integrates `apify_client` actors (`KoJrdxJCTtpon81KY` for Facebook posts and `shu8hvrXbJbY3Eb9W` for Instagram posts) with normalized metadata (likes, comments, shares, media thumbnails, timestamps).
 - **React UI (`frontend/src/App.js`)**: Proxies requests to `http://localhost:5000`, displays loading/error states, linkifies URLs in tweets/posts, and renders Facebook media/reactions and Instagram post images.
 - **API Verification Scripts (`test_api.py`, `test_full_api.py`)**: Local CLI test scripts for verifying `POST /api/search` responses.
@@ -108,7 +108,7 @@ Jalvigyaan - NLP/
 ### Prerequisites
 - Python **3.8+**
 - Node.js **16+** & npm
-- Optional: Apify API token & `twitterapi.io` API key for social media endpoints
+- Optional: Apify API token for Facebook and Instagram
 
 ### 1. Clone the repository
 ```bash
@@ -160,4 +160,4 @@ Set the following environment variables in your shell or `.env` file (never comm
 | :--- | :--- | :--- |
 | `APIFY_TOKEN` | For Facebook/Instagram | Your Apify personal API token |
 | `APIFY_ACTOR_ID` | Optional | Custom Apify Actor ID (defaults to `VYWtT8wJIcrI5CQz1` in `app.py`) |
-| `TWITTER_API_KEY` | For Twitter/X | API key for `api.twitterapi.io` |
+| `TWITTER_API_KEY` | Legacy | A new key cannot restore the discontinued Twitter search. |

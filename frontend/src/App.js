@@ -61,6 +61,9 @@ function App() {
   const renderResults = (section) => (
     <div style={{ marginBottom: 32 }}>
       <h3 style={{ color: '#03bfb5' }}>{section.source} ({section.count})</h3>
+      {section.error === 'service_discontinued' && (
+        <p role="status">The Twitter search service has shut down. Results may be incomplete.</p>
+      )}
       <ul style={{ listStyle: 'none', padding: 0 }}>
         {section.results.map((item, idx) => (
           <li key={idx} style={{ marginBottom: 24, paddingBottom: 12, borderBottom: '1px solid #eee', background: '#fff', borderRadius: 8, boxShadow: '0 1px 4px #03bfb510', padding: 16 }}>

@@ -1,7 +1,7 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 from services.news_service import fetch_news_data
-from services.twitter_service import fetch_twitter_data
+from services.twitter_service import TwitterServiceDiscontinued, fetch_twitter_data
 from services.facebook_service import fetch_facebook_data
 from services.instagram_service import fetch_instagram_data
 import os
@@ -93,7 +93,12 @@ def search():
 
     # Fetch from news service
     news_results = fetch_news_data(location, keywords)
-    twitter_results = fetch_twitter_data(location, radius, keywords)
+    twitter_error = None
+    try:
+        twitter_results = fetch_twitter_data(location, radius, keywords)
+    except TwitterServiceDiscontinued as exc:
+        twitter_results = exc.results
+        twitter_error = "service_discontinued"
     
     # Use individual services directly instead of the failing Apify actor
     print("=== STARTING FACEBOOK/INSTAGRAM FETCH ===")
@@ -125,7 +130,8 @@ def search():
         "twitter": {
             "source": "Twitter",
             "count": len(twitter_results),
-            "results": twitter_results
+            "results": twitter_results,
+            **({"error": twitter_error} if twitter_error else {})
         },
         "facebook": {
             "source": "Facebook",
