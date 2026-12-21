@@ -1,10 +1,11 @@
 from apify_client import ApifyClient
+import os
 
-# Hardcoded Apify API token for development (replace with your actual token)
-APIFY_TOKEN = "apify_api_ru5OIvlVICEfRILH007Gty7ueyI1lJ2ZLd3P"
+# Apify API token loaded from environment variables
+APIFY_TOKEN = os.getenv("APIFY_TOKEN", "")
 
 # Initialize the ApifyClient with your API token
-client = ApifyClient(APIFY_TOKEN)
+client = ApifyClient(APIFY_TOKEN) if APIFY_TOKEN else None
 
 # Map city names to direct Instagram URLs
 CITY_INSTAGRAM_URLS = {
@@ -25,6 +26,10 @@ def fetch_instagram_data(location: dict, keywords: list, limit: int = 10):
     Fetch Instagram posts using direct URLs approach with Apify Instagram Post Scraper.
     Uses city-based Instagram URLs and gets all content (no keyword filtering).
     """
+    if not client:
+        print("Warning: APIFY_TOKEN not set; skipping Instagram fetch")
+        return []
+
     print(f"Instagram service called with location: {location}, keywords: {keywords}")
     print("Note: Getting all posts from Chennai accounts using direct URLs")
     

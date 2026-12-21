@@ -1,8 +1,8 @@
 import requests
 import os
 
-# Hardcoded API key for development (replace with your actual key)
-TWITTER_API_KEY = "0125bad7516f46a9a0db04282e2d73c4"
+# Twitter API key loaded from environment variables
+TWITTER_API_KEY = os.getenv("TWITTER_API_KEY", "")
 BASE_URL = "https://api.twitterapi.io/twitter/tweet/advanced_search"
 
 def fetch_twitter_data(location: dict, radius: int, keywords: list):

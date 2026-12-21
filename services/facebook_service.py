@@ -1,17 +1,21 @@
 from apify_client import ApifyClient
 import os
 
-# Hardcoded Apify API token for development (replace with your actual token)
-APIFY_TOKEN = "apify_api_ru5OIvlVICEfRILH007Gty7ueyI1lJ2ZLd3P"
+# Apify API token loaded from environment variables
+APIFY_TOKEN = os.getenv("APIFY_TOKEN", "")
 
 # Initialize the ApifyClient with your API token
-client = ApifyClient(APIFY_TOKEN)
+client = ApifyClient(APIFY_TOKEN) if APIFY_TOKEN else None
 
 def fetch_facebook_data(location: dict, keywords: list, limit: int = 10):
     """
     Fetch Facebook posts using Apify Facebook Post Scraper actor (KoJrdxJCTtpon81KY).
     Scrapes from provided Facebook pages and normalizes output for frontend.
     """
+    if not client:
+        print("Warning: APIFY_TOKEN not set; skipping Facebook fetch")
+        return []
+
     print(f"Facebook service called with location: {location}, keywords: {keywords}")
 
     # Default pages to scrape (can be replaced with user input)

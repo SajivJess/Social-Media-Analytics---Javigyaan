@@ -4,6 +4,7 @@ from services.news_service import fetch_news_data
 from services.twitter_service import fetch_twitter_data
 from services.facebook_service import fetch_facebook_data
 from services.instagram_service import fetch_instagram_data
+import os
 import requests
 import time
 
@@ -11,8 +12,10 @@ app = Flask(__name__)
 CORS(app)
 
 def fetch_apify_facebook_instagram(city, keywords):
-    APIFY_TOKEN = "apify_api_LkyXntFAGeFO34QV9ImoUwCEBSbPEg22OU50N"
-    ACTOR_ID = "VYWtT8wJIcrI5CQz1"  # Updated to new actor ID
+    APIFY_TOKEN = os.getenv("APIFY_TOKEN", "")
+    ACTOR_ID = os.getenv("APIFY_ACTOR_ID", "VYWtT8wJIcrI5CQz1")  # Updated to new actor ID
+    if not APIFY_TOKEN:
+        return [], []
     url = f"https://api.apify.com/v2/acts/{ACTOR_ID}/runs?token={APIFY_TOKEN}"
     payload = {
         "city": city,
