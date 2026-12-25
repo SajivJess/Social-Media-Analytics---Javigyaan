@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+.venv/
+venv/
+ENV/
+env.bak/
+venv.bak/
+*.egg-info/
+dist/
+build/
+.eggs/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*api_keys*.txt
+Gemini API Keys.txt
+login.txt
+chat.json
+google-services.json
+*.keystore
+
+# Node / Frontend
+node_modules/
+.next/
+frontend/build/
+npm-debug.log*
+yarn-error.log*
+
+# Models, Binaries & Media
+*.pth
+*.pt
+*.onnx
+*.gguf
+*.zip
+*.exe
+*.mp4
+
+# Jupyter & IDEs
+.ipynb_checkpoints
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Apify / Storage
+storage/
+services/JALVIGYAAN/storage/
+.mise.toml
+.nvim.lua
+
+# Misc & Logs
+*.log
+violation_backup/
